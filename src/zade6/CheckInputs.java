@@ -7,7 +7,11 @@ abstract public class CheckInputs {
     public static boolean checkDoubleRange(double num, double min, double max) {
         return num >= min && num <= max;
     }
-    
+
+    public static boolean checkIntRange(int num, int min, int max) {
+        return num >= min && num <= max;
+    }
+
     public static boolean checkDouble(String str) {
         try {
             Double.parseDouble(str);
