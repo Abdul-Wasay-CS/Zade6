@@ -8,7 +8,7 @@ public abstract class Electronic {
     protected double price;
     protected int currentStock;
     protected String description;
-    protected boolean isAvailable;
+    public boolean isAvailable;
 
     public Electronic(String category, String model, double price, int currentStock, String description) {
         this.category = category;
@@ -74,4 +74,4 @@ public abstract class Electronic {
     }
 
     
-}
+}   
