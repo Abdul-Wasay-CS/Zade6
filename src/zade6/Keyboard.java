@@ -1,6 +1,6 @@
 package zade6;
 
-public class Keyboard extends Electronic {
+public class Keyboard extends Electronic implements SavesInDatabase {
 
     /*
      * The switch types and size options will be limited to a predefined set of
@@ -20,18 +20,22 @@ public class Keyboard extends Electronic {
     private String size; // e.g., full-size, tenkeyless, compact
     // constants
     private static final String[] SIZE_OPTIONS = { "full-size", "tenkeyless", "compact" };
+    private static final String[] SWITCH_TYPE_OPTIONS = { "mechanical", "membrane","optical" };
 
     public Keyboard(String model, double price, int currentStock, String description, String switchType,
             boolean isBacklit, String size) {
         super("Keyboard", model, price, currentStock, description);
-        this.switchType = switchType;
-        this.isBacklit = isBacklit;
-        if (isValidSize(size)) {
-            this.size = size;
-        } else {
+        if (!isValidSwitchType(switchType)) {
+            throw new IllegalArgumentException(
+                    "Invalid switch type. Valid options are: " + String.join(", ", SWITCH_TYPE_OPTIONS));
+        }
+        if (!isValidSize(size)) {
             throw new IllegalArgumentException(
                     "Invalid keyboard size. Valid options are: " + String.join(", ", SIZE_OPTIONS));
         }
+        this.switchType = switchType;
+        this.isBacklit = isBacklit;
+        this.size = size;
     }
 
     public Keyboard() {
@@ -54,6 +58,10 @@ public class Keyboard extends Electronic {
     }
 
     public void setSwitchType(String switchType) {
+        if (!isValidSwitchType(switchType)) {
+            throw new IllegalArgumentException(
+                    "Invalid switch type. Valid options are: " + String.join(", ", SWITCH_TYPE_OPTIONS));
+        }
         this.switchType = switchType;
     }
 
@@ -70,7 +78,45 @@ public class Keyboard extends Electronic {
     }
 
     public void setSize(String size) {
+        if (!isValidSize(size)) {
+            throw new IllegalArgumentException(
+                    "Invalid keyboard size. Valid options are: " + String.join(", ", SIZE_OPTIONS));
+        }
         this.size = size;
+    }
+
+    // Private validation method
+    private boolean isValidSwitchType(String switchType) {
+        for (String option : SWITCH_TYPE_OPTIONS) {
+            if (option.equalsIgnoreCase(switchType)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public boolean saveToDatabase() {
+        // Placeholder for future database save logic.
+        return false;
+    }
+
+    @Override
+    public boolean updateInDatabase() {
+        // Placeholder for future database update logic.
+        return false;
+    }
+
+    @Override
+    public boolean deleteFromDatabase() {
+        // Placeholder for future database delete logic.
+        return false;
+    }
+
+    @Override
+    public boolean matchesSearch(String searchTerm) {
+        // Placeholder for future database-backed search logic.
+        return false;
     }
 
 }

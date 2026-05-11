@@ -1,19 +1,36 @@
 package zade6;
 
-public class Monitor extends Electronic {
+public class Monitor extends Electronic implements SavesInDatabase {
 
     /*
      * The UI will ensure correct values are selected for resolution, refresh rate,
      * and panel type using dropdown menus and input validation, so this class does
      * not include validation logic for these fields.
-    */
+     */
     private String resolution; // e.g., 1920x1080, 2560x1440
-    private double refreshRate; // in Hz, for display purposes
+    private int refreshRate; // in Hz, for display purposes
     private String panelType; // e.g., IPS, TN, VA
 
+    // constants
+    private static final String[] PANEL_TYPE_OPTIONS = { "IPS", "TN", "VA" };
+    private static final String[] RESOLUTION_OPTIONS = { "720x480", "1280x720", "1920x1080", "2560x1440", "3840x2160" };
+    private static final int[] REFRESH_RATE_OPTIONS = { 60, 75, 90, 120, 144, 240 };
+
     public Monitor(String model, double price, int currentStock, String description, String resolution,
-            double refreshRate, String panelType) {
+            int refreshRate, String panelType) {
         super("Monitor", model, price, currentStock, description);
+        if (!isValidResolution(resolution)) {
+            throw new IllegalArgumentException(
+                    "Invalid resolution. Valid options are: " + String.join(", ", RESOLUTION_OPTIONS));
+        }
+        if (!isValidRefreshRate(refreshRate)) {
+            throw new IllegalArgumentException(
+                    "Invalid refresh rate. Valid options are: " + java.util.Arrays.toString(REFRESH_RATE_OPTIONS));
+        }
+        if (!isValidPanelType(panelType)) {
+            throw new IllegalArgumentException(
+                    "Invalid panel type. Valid options are: " + String.join(", ", PANEL_TYPE_OPTIONS));
+        }
         this.resolution = resolution;
         this.refreshRate = refreshRate;
         this.panelType = panelType;
@@ -30,14 +47,22 @@ public class Monitor extends Electronic {
     }
 
     public void setResolution(String resolution) {
+        if (!isValidResolution(resolution)) {
+            throw new IllegalArgumentException(
+                    "Invalid resolution. Valid options are: " + String.join(", ", RESOLUTION_OPTIONS));
+        }
         this.resolution = resolution;
     }
 
-    public double getRefreshRate() {
+    public int getRefreshRate() {
         return refreshRate;
     }
 
-    public void setRefreshRate(double refreshRate) {
+    public void setRefreshRate(int refreshRate) {
+        if (!isValidRefreshRate(refreshRate)) {
+            throw new IllegalArgumentException(
+                    "Invalid refresh rate. Valid options are: " + java.util.Arrays.toString(REFRESH_RATE_OPTIONS));
+        }
         this.refreshRate = refreshRate;
     }
 
@@ -46,7 +71,71 @@ public class Monitor extends Electronic {
     }
 
     public void setPanelType(String panelType) {
+        if (!isValidPanelType(panelType)) {
+            throw new IllegalArgumentException(
+                    "Invalid panel type. Valid options are: " + String.join(", ", PANEL_TYPE_OPTIONS));
+        }
         this.panelType = panelType;
     }
 
+    // Private validation methods
+    private boolean isValidResolution(String resolution) {
+        for (String option : RESOLUTION_OPTIONS) {
+            if (option.equalsIgnoreCase(resolution)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean isValidRefreshRate(int refreshRate) {
+        for (int rate : REFRESH_RATE_OPTIONS) {
+            if (rate == refreshRate) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean isValidPanelType(String panelType) {
+        for (String option : PANEL_TYPE_OPTIONS) {
+            if (option.equalsIgnoreCase(panelType)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public boolean saveToDatabase() {
+        // Placeholder for future database save logic.
+        return false;
+    }
+
+    @Override
+    public boolean updateInDatabase() {
+        // Placeholder for future database update logic.
+        return false;
+    }
+
+    @Override
+    public boolean deleteFromDatabase() {
+        // Placeholder for future database delete logic.
+        return false;
+    }
+
+    @Override
+    public boolean matchesSearch(String searchTerm) {
+        // Placeholder for future database-backed search logic.
+        return false;
+    }
+
+    @Override
+    public String toString() {
+        return String.format(
+                "Category: %s\nModel: %s\nPrice: $%.2f\nStock: %d\nDescription: %s\nResolution: %s\nRefresh Rate: %d Hz\nPanel Type: %s",
+                category, model, price, currentStock, description, resolution, refreshRate, panelType);
+    }
+
+    
 }

@@ -73,5 +73,20 @@ public abstract class Electronic {
         this.isAvailable = isAvailable;
     }
 
+    public void updateStock(int quantity) {
+        if (quantity < 0 && Math.abs(quantity) > currentStock) {
+            throw new IllegalArgumentException("Cannot reduce stock below zero.");
+        }
+        currentStock += quantity;
+        isAvailable = currentStock > 0;
+    }
+    
+    public void updatePrice(double newPrice) {
+        if (newPrice < 0) {
+            throw new IllegalArgumentException("Price cannot be negative.");
+        }
+        this.price = newPrice;
+    }
+
     
 }   
