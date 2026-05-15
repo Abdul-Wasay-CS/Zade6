@@ -13,20 +13,21 @@ public abstract class User {
         this.userName = userName;
         this.password = password;
         this.phoneNo = phoneNo;
-        this.address.copyObject(address);
+        this.address = address;
     }
     
     public User(){
+        this.address = new Address("", "", "", "");
 
     }
     
     // constructor without phone number for users who do not want to provide it
     public User(String fullName, String email, String password, String userName,Address address) {
-        this.address.copyObject(address);
         this.fullName = fullName;
         this.email = email;
         this.password = password;
         this.userName = userName;
+        this.address = address;
     }
     
     // getters other than password and ssn for security reasons

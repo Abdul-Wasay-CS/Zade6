@@ -1,6 +1,9 @@
 package zade6;
 
-public class RandomAccessMemory extends Electronic implements SavesInDatabase {
+import java.io.Serializable;
+
+public class RandomAccessMemory extends Electronic implements SavesInDatabase, Serializable {
+    private static final long serialVersionUID = 1L;
     private String generation; // e.g., DDR5, DDR4
     private int capacity; // in GB
     private int speed; // in MHz
@@ -107,33 +110,31 @@ public class RandomAccessMemory extends Electronic implements SavesInDatabase {
     
     @Override
     public boolean saveToDatabase() {
-        // Placeholder for database save logic
-        // This would involve inserting a new record into the database with the
-        // processor's details
-        return true; // Simulate successful save
+        return FileManager.saveRAMToFile(this);
     }
 
     @Override
     public boolean updateInDatabase() {
-        // Placeholder for database update logic
-        // This would involve updating an existing record in the database with the
-        // processor's details
-        return true; // Simulate successful update
+        return FileManager.updateRAMInFile(this);
     }
 
     @Override
     public boolean deleteFromDatabase() {
-        // Placeholder for database delete logic
-        // This would involve deleting a record from the database
-        return true; // Simulate successful delete
+        return FileManager.deleteRAMFromFile(this.model);
     }
 
     @Override
     public boolean matchesSearch(String searchTerm) {
-        // Check if the search term matches the model, description, or category
-        // (case-insensitive)
-        // Use database-backed search logic
-        return false; // Simulate search result (to be implemented with database)
+        String lowerSearchTerm = searchTerm.toLowerCase();
+        return this.model.toLowerCase().contains(lowerSearchTerm) ||
+               this.description.toLowerCase().contains(lowerSearchTerm) ||
+               this.generation.toLowerCase().contains(lowerSearchTerm) ||
+               String.valueOf(this.capacity).contains(lowerSearchTerm) ||
+               String.valueOf(this.speed).contains(lowerSearchTerm) ||
+               String.valueOf(this.casLatency).contains(lowerSearchTerm) ||
+               this.formFactor.toLowerCase().contains(lowerSearchTerm) ||
+               "ram".contains(lowerSearchTerm) ||
+               "memory".contains(lowerSearchTerm);
     }
     
 }

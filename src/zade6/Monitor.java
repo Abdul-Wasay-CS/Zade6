@@ -1,6 +1,9 @@
 package zade6;
 
-public class Monitor extends Electronic implements SavesInDatabase {
+import java.io.Serializable;
+
+public class Monitor extends Electronic implements SavesInDatabase, Serializable {
+    private static final long serialVersionUID = 1L;
 
     /*
      * The UI will ensure correct values are selected for resolution, refresh rate,
@@ -108,26 +111,28 @@ public class Monitor extends Electronic implements SavesInDatabase {
 
     @Override
     public boolean saveToDatabase() {
-        // Placeholder for future database save logic.
-        return false;
+        return FileManager.saveMonitorToFile(this);
     }
 
     @Override
     public boolean updateInDatabase() {
-        // Placeholder for future database update logic.
-        return false;
+        return FileManager.updateMonitorInFile(this);
     }
 
     @Override
     public boolean deleteFromDatabase() {
-        // Placeholder for future database delete logic.
-        return false;
+        return FileManager.deleteMonitorFromFile(this.model);
     }
 
     @Override
     public boolean matchesSearch(String searchTerm) {
-        // Placeholder for future database-backed search logic.
-        return false;
+        String lowerSearchTerm = searchTerm.toLowerCase();
+        return this.model.toLowerCase().contains(lowerSearchTerm) ||
+               this.description.toLowerCase().contains(lowerSearchTerm) ||
+               this.resolution.toLowerCase().contains(lowerSearchTerm) ||
+               String.valueOf(this.refreshRate).contains(lowerSearchTerm) ||
+               this.panelType.toLowerCase().contains(lowerSearchTerm) ||
+               "monitor".contains(lowerSearchTerm);
     }
 
     @Override

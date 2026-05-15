@@ -80,6 +80,19 @@ public abstract class Electronic {
         currentStock += quantity;
         isAvailable = currentStock > 0;
     }
+
+    public boolean purchase(int quantity) {
+        if (quantity <= 0) {
+            throw new IllegalArgumentException("Purchase quantity must be positive.");
+        }
+
+        if (quantity > currentStock) {
+            throw new IllegalArgumentException("Cannot purchase more units than are in stock.");
+        }
+
+        updateStock(-quantity);
+        return updateInDatabase();
+    }
     
     public void updatePrice(double newPrice) {
         if (newPrice < 0) {
@@ -87,6 +100,8 @@ public abstract class Electronic {
         }
         this.price = newPrice;
     }
+
+    public abstract boolean updateInDatabase();
 
     
 }   

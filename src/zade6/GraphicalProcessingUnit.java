@@ -1,6 +1,9 @@
 package zade6;
 
-public class GraphicalProcessingUnit extends Electronic implements SavesInDatabase {
+import java.io.Serializable;
+
+public class GraphicalProcessingUnit extends Electronic implements SavesInDatabase, Serializable {
+    private static final long serialVersionUID = 1L;
     private int coreCount; // cores used for parallel graphical processing
     private int baseClock; // in MHz
     private int boostClock; // in MHz
@@ -158,38 +161,32 @@ public class GraphicalProcessingUnit extends Electronic implements SavesInDataba
         this.tdp = tdp;
     }
 
-
-    /*
-     * TODO: Implement database update logic.
-     * Each class will have its own datbase logic hence it was declared abstract in
-     * the interface
-     * Also make sure that you handle any necessary data validation or
-     * transformation using the CheckInputs class before updating the database, to ensure data integrity and
-     * consistency.
-     */
-
     @Override
     public boolean saveToDatabase() {
-        // Placeholder for future database save logic.
-        return false;
+        return FileManager.saveGPUToFile(this);
     }
 
     @Override
     public boolean updateInDatabase() {
-        // Placeholder for future database update logic.
-        return false;
+        return FileManager.updateGPUInFile(this);
     }
 
     @Override
     public boolean deleteFromDatabase() {
-        // Placeholder for future database delete logic.
-        return false;
+        return FileManager.deleteGPUFromFile(this.model);
     }
 
     @Override
     public boolean matchesSearch(String searchTerm) {
-        // Placeholder for future database-backed search logic.
-        return false;
+        String lowerSearchTerm = searchTerm.toLowerCase();
+        return this.model.toLowerCase().contains(lowerSearchTerm) ||
+               this.description.toLowerCase().contains(lowerSearchTerm) ||
+               this.memoryType.toLowerCase().contains(lowerSearchTerm) ||
+               String.valueOf(this.memoryCapacity).contains(lowerSearchTerm) ||
+               String.valueOf(this.tdp).contains(lowerSearchTerm) ||
+               String.valueOf(this.coreCount).contains(lowerSearchTerm) ||
+               "gpu".contains(lowerSearchTerm) ||
+               "graphics".contains(lowerSearchTerm);
     }
 
 }

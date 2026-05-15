@@ -1,8 +1,9 @@
 package zade6;
 
-import java.awt.Color;
+import java.io.Serializable;
 
-public class Mouse extends Electronic implements SavesInDatabase {
+public class Mouse extends Electronic implements SavesInDatabase, Serializable {
+    private static final long serialVersionUID = 1L;
     public static final String category = "Mouse"; // for search functionality and database categorization
     private int dpi; // dots per inch, a common specification for mice
     private double weight; // in grams, for ergonomic considerations
@@ -96,26 +97,35 @@ public class Mouse extends Electronic implements SavesInDatabase {
 
     @Override
     public boolean saveToDatabase() {
-        // Placeholder for future database save logic.
-        return false;
+        return FileManager.saveMouseToFile(this);
     }
 
     @Override
     public boolean updateInDatabase() {
-        // Placeholder for future database update logic.
-        return false;
+        return FileManager.updateMouseInFile(this);
     }
 
     @Override
     public boolean deleteFromDatabase() {
-        // Placeholder for future database delete logic.
-        return false;
+        return FileManager.deleteMouseFromFile(this.model);
     }
 
     @Override
     public boolean matchesSearch(String searchTerm) {
-        // Placeholder for future database-backed search logic.
-        return false;
+        String lowerSearchTerm = searchTerm.toLowerCase();
+        boolean modelMatch = this.model.toLowerCase().contains(lowerSearchTerm);
+        boolean descMatch = this.description.toLowerCase().contains(lowerSearchTerm);
+        boolean categoryMatch = "mouse".contains(lowerSearchTerm);
+        boolean dpiMatch = String.valueOf(this.dpi).contains(lowerSearchTerm);
+        boolean weightMatch = String.format("%.1f", this.weight).contains(lowerSearchTerm);
+        boolean colorMatch = false;
+        for (String color : this.availableColors) {
+            if (color.toLowerCase().contains(lowerSearchTerm)) {
+                colorMatch = true;
+                break;
+            }
+        }
+        return modelMatch || descMatch || categoryMatch || dpiMatch || weightMatch || colorMatch;
     }
 }
 
