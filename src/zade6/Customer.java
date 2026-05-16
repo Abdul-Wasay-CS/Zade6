@@ -7,8 +7,8 @@ public class Customer extends User implements SavesInDatabase, Serializable {
     private static final long serialVersionUID = 1L;
     private static final String FILE_PATH = "customers.dat";
 
-    private String customerId = loadLastCustomerIdFromDatabase();
-
+    private String customerId;
+    private ArrayList<Order> cart = new ArrayList<>();
     public Customer(String fullName, String email, String userName, String password, int phoneNo, Address address) {
         super(fullName, email, userName, password, phoneNo, address);
         customerId = generateNewCustomerId();

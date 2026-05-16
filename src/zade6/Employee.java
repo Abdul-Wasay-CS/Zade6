@@ -50,6 +50,36 @@ public class Employee extends User implements SavesInDatabase, Serializable {
         return false;
     }
 
+    /*
+     * We will use this in the listener of the remove button in the employee panel
+     * to remove the item from the file and update the table model accordingly.
+     */
+    public boolean removeElectronicItemById(String itemId) {
+        if (itemId == null || itemId.isEmpty()) {
+            System.err.println("[Employee] Item ID cannot be null or empty.");
+            return false;
+        }
+
+        boolean removed = FileManager.deleteElectronicItemFromFile(itemId);
+        if (!removed) {
+            System.err.println("[Employee] Failed to remove item with ID: " + itemId);
+        }
+        return removed;
+    }
+
+    public boolean incrementElectronicItemQuantity(String filepath,String model, int increment) {
+        if (model == null || model.isEmpty()) {
+            System.err.println("[Employee] Item model cannot be null or empty.");
+            return false;
+        }
+        if (increment <= 0) {
+            System.err.println("[Employee] Increment must be greater than zero.");
+            return false;
+        }
+
+        return FileManager.updateElectronicItemQuantityInFile(filepath, model, increment);
+    }
+
     private String generateNewEmployeeId() {
         String lastId = loadLastEmployeeIdFromDatabase();
         if (lastId == null || lastId.length() < 2) {
@@ -97,11 +127,11 @@ public class Employee extends User implements SavesInDatabase, Serializable {
     public boolean matchesSearch(String searchTerm) {
         String lowerSearchTerm = searchTerm.toLowerCase();
         return (this.employeeId != null && this.employeeId.toLowerCase().contains(lowerSearchTerm)) ||
-               (this.fullName != null && this.fullName.toLowerCase().contains(lowerSearchTerm)) ||
-               (this.email != null && this.email.toLowerCase().contains(lowerSearchTerm)) ||
-               (this.userName != null && this.userName.toLowerCase().contains(lowerSearchTerm)) ||
-               (this.phoneNo > 0 && String.valueOf(this.phoneNo).contains(lowerSearchTerm)) ||
-               (this.address != null && this.address.toString().toLowerCase().contains(lowerSearchTerm));
+                (this.fullName != null && this.fullName.toLowerCase().contains(lowerSearchTerm)) ||
+                (this.email != null && this.email.toLowerCase().contains(lowerSearchTerm)) ||
+                (this.userName != null && this.userName.toLowerCase().contains(lowerSearchTerm)) ||
+                (this.phoneNo > 0 && String.valueOf(this.phoneNo).contains(lowerSearchTerm)) ||
+                (this.address != null && this.address.toString().toLowerCase().contains(lowerSearchTerm));
     }
 
     @Override
